@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <title>Keranjang - Toko Emas Berkah</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fdfbf7 0%, #fff8e7 100%);
+            padding-bottom: 80px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* NAVBAR */
+        .navbar-custom {
+            background: linear-gradient(135deg, #d4af37 0%, #f4d03f 100%);
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+            padding: 15px 0;
+        }
+
+        .navbar-brand {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #fff !important;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            text-decoration: none;
+        }
+
+        /* HEADER */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 25px 0 20px;
+        }
+
+        .page-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #5a4a1a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-clear-all {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            color: #fff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-clear-all:hover {
+            background: linear-gradient(135deg, #c82333 0%, #bd2130 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(220, 53, 69, 0.4);
+            color: #fff;
+        }
+
+        /* CART ITEMS */
+        .cart-item {
+            background: #fff;
+            border-radius: 16px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .cart-item:hover {
+            box-shadow: 0 6px 18px rgba(212, 175, 55, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .cart-item-image-wrapper {
+            width: 80px;
+            height: 80px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #fafafa 0%, #f5f5f5 100%);
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .cart-item-image {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .item-placeholder {
+            font-size: 40px;
+            color: #d4af37;
+            opacity: 0.3;
+        }
+
+        .cart-item-details {
+            flex: 1;
+            margin-left: 15px;
+        }
+
+        .item-name {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #2c2c2c;
+            margin-bottom: 5px;
+        }
+
+        .item-info {
+            font-size: 0.85rem;
+            color: #888;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .item-price {
+            background: linear-gradient(135deg, #fff8dc 0%, #fef5e7 100%);
+            color: #d4af37;
+            padding: 6px 12px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: inline-block;
+            border: 2px solid #f4d03f;
+        }
+
+        .btn-remove {
+            background: linear-gradient(135deg, #dc3545 0%, #ff4757 100%);
+            color: #fff;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-remove:hover {
+            background: linear-gradient(135deg, #c82333 0%, #ee3545 100%);
+            transform: scale(1.05);
+            color: #fff;
+        }
+
+        /* SUMMARY CARD */
+        .summary-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 20px;
+            margin-top: 20px;
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.15);
+            border: 2px solid #f4d03f;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+        }
+
+        .summary-label {
+            color: #666;
+        }
+
+        .summary-value {
+            font-weight: 600;
+            color: #2c2c2c;
+        }
+
+        .summary-value.highlight {
+            color: #d4af37;
+        }
+
+        .summary-divider {
+            border: none;
+            border-top: 2px dashed #f0e68c;
+            margin: 15px 0;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 10px;
+        }
+
+        .total-label {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #5a4a1a;
+        }
+
+        .total-price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #d4af37;
+        }
+
+        /* BUTTONS */
+        .btn-checkout {
+            background: linear-gradient(135deg, #d4af37 0%, #f4d03f 100%);
+            color: #fff;
+            border: none;
+            padding: 16px;
+            border-radius: 16px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            width: 100%;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+            text-decoration: none;
+            display: block;
+            text-align: center;
+        }
+
+        .btn-checkout:hover {
+            background: linear-gradient(135deg, #c9a227 0%, #e8b923 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(212, 175, 55, 0.5);
+            color: #fff;
+        }
+
+        .btn-continue {
+            background: #fff;
+            color: #d4af37;
+            border: 2px solid #d4af37;
+            padding: 12px;
+            border-radius: 16px;
+            font-weight: 600;
+            font-size: 1rem;
+            width: 100%;
+            margin-top: 12px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+        }
+
+        .btn-continue:hover {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(244, 208, 63, 0.1) 100%);
+            border-color: #c9a227;
+            color: #c9a227;
+            transform: translateY(-2px);
+        }
+
+        /* EMPTY STATE */
+        .empty-cart {
+            text-align: center;
+            padding: 60px 20px;
+            margin-top: 40px;
+        }
+
+        .empty-icon {
+            font-size: 120px;
+            color: #d4af37;
+            opacity: 0.2;
+            margin-bottom: 30px;
+        }
+
+        .empty-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #5a4a1a;
+            margin-bottom: 10px;
+        }
+
+        .empty-text {
+            color: #888;
+            margin-bottom: 30px;
+        }
+
+        .btn-start-shopping {
+            background: linear-gradient(135deg, #d4af37 0%, #f4d03f 100%);
+            color: #fff;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 16px;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-start-shopping:hover {
+            background: linear-gradient(135deg, #c9a227 0%, #e8b923 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(212, 175, 55, 0.5);
+            color: #fff;
+        }
+
+        /* BOTTOM NAV */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 70px;
+            background: #fff;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            padding: 8px 20px;
+            border-radius: 12px;
+        }
+
+        .nav-item i {
+            font-size: 1.4rem;
+            margin-bottom: 4px;
+        }
+
+        .nav-item span {
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .nav-item.active {
+            color: #d4af37;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(244, 208, 63, 0.1) 100%);
+        }
+
+        .nav-item:hover {
+            color: #d4af37;
+        }
+
+        /* BADGE */
+        .cart-badge {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: #fff;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            margin-left: 8px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 576px) {
+            .page-title {
+                font-size: 1.2rem;
+            }
+
+            .cart-item-image-wrapper {
+                width: 70px;
+                height: 70px;
+            }
+
+            .item-name {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-custom">
+        <div class="container">
+            <a href="/" class="navbar-brand">
+                <i class="fas fa-gem"></i> Toko Emas Berkah
+            </a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- HEADER -->
+        <div class="page-header">
+            <div class="page-title">
+                <i class="fas fa-shopping-cart"></i> Keranjang Belanja
+                {% if cart_items %}
+                <span class="cart-badge">{{ cart_items|length }}</span>
+                {% endif %}
+            </div>
+            {% if cart_items %}
+            <a href="/cart/clear" class="btn-clear-all" onclick="return confirm('Yakin ingin mengosongkan keranjang?')">
+                <i class="fas fa-trash"></i> Kosongkan
+            </a>
+            {% endif %}
+        </div>
+
+        {% if cart_items %}
+        <!-- CART ITEMS -->
+        <div class="cart-items-list">
+            {% for item in cart_items %}
+            <div class="cart-item">
+                <div class="d-flex align-items-start">
+                    <div class="cart-item-image-wrapper">
+                        {% if item.gambar %}
+                        <img src="/img/{{ item.gambar }}" alt="{{ item.nama }}" class="cart-item-image"
+                            onerror="this.style.display='none'; this.parentElement.querySelector('.item-placeholder').style.display='flex';">
+
+                        <div class="item-placeholder" style="display: none;">
+                            {% if 'Cincin' in item.nama %}💍
+                            {% elif 'Kalung' in item.nama %}📿
+                            {% elif 'Gelang' in item.nama %}⌚
+                            {% elif 'Anting' in item.nama %}💎
+                            {% else %}✨{% endif %}
+                        </div>
+                        {% else %}
+                        <div class="item-placeholder">
+                            {% if 'Cincin' in item.nama %}💍
+                            {% elif 'Kalung' in item.nama %}📿
+                            {% elif 'Gelang' in item.nama %}⌚
+                            {% elif 'Anting' in item.nama %}💎
+                            {% else %}✨{% endif %}
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="cart-item-details">
+                        <div class="item-name">{{ item.nama }}</div>
+                        <div class="item-info">
+                            <i class="fas fa-weight"></i> {{ item.berat }} gram
+                        </div>
+                        <div class="item-price">
+                            Rp {{ "{:,.0f}".format(item.harga).replace(',', '.') }}
+                        </div>
+                    </div>
+
+                    <a href="/cart/remove/{{ item._id }}" class="btn-remove"
+                        onclick="return confirm('Hapus item ini dari keranjang?')">
+                        <i class="fas fa-trash-alt"></i>
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- SUMMARY CARD -->
+        <div class="summary-card">
+            <div class="summary-row">
+                <span class="summary-label">
+                    <i class="fas fa-box"></i> Jumlah Item
+                </span>
+                <span class="summary-value">{{ cart_items|length }} item</span>
+            </div>
+
+            <div class="summary-row">
+                <span class="summary-label">
+                    <i class="fas fa-weight-hanging"></i> Total Berat
+                </span>
+                <span class="summary-value highlight">{{ "{:.1f}".format(total_weight) }} gram</span>
+            </div>
+
+            <hr class="summary-divider">
+
+            <div class="summary-total">
+                <span class="total-label">
+                    <i class="fas fa-receipt"></i> Total Harga
+                </span>
+                <span class="total-price">
+                    Rp {{ "{:,.0f}".format(total_price).replace(',', '.') }}
+                </span>
+            </div>
+        </div>
+
+        <!-- CHECKOUT BUTTONS -->
+        <a href="/checkout" class="btn-checkout">
+            <i class="fas fa-credit-card"></i> Lanjut ke Pembayaran
+        </a>
+
+        <a href="/" class="btn-continue">
+            <i class="fas fa-arrow-left"></i> Lanjut Belanja
+        </a>
+
+        {% else %}
+        <!-- EMPTY STATE -->
+        <div class="empty-cart">
+            <div class="empty-icon">
+                <i class="fas fa-shopping-cart"></i>
+            </div>
+            <div class="empty-title">Keranjang Belanja Kosong</div>
+            <p class="empty-text">Yuk mulai belanja perhiasan emas berkualitas!</p>
+            <a href="/" class="btn-start-shopping">
+                <i class="fas fa-gem"></i> Mulai Belanja
+            </a>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- BOTTOM NAV -->
+    <div class="bottom-nav">
+        <a href="/" class="nav-item">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="/cart" class="nav-item active">
+            <i class="fas fa-shopping-cart"></i>
+            <span>Keranjang</span>
+        </a>
+        <a href="/profile" class="nav-item">
+            <i class="fas fa-user"></i>
+            <span>Profil</span>
+        </a>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
